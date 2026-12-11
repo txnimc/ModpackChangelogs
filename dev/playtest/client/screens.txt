@@ -1,0 +1,81 @@
+# Every screen of the mod, for screenshots: the popup as it opens by itself on the title screen, the title screen
+# with its button and the update notice, the changelog screen on a few versions and the info page, both themes,
+# at several GUI scales and window sizes. Uses Better MC 4's real changelog folder.
+
+hud off
+java mpc_pack https://raw.githubusercontent.com/LunaPixelStudios/Modpack-Update-Checker/new/bmc4forge/ | v62 HF | Better MC [FORGE] 1.20.1 | Luna Pixel Studios | 876781
+wait 100
+java mpc_ready
+java mpc_dark true
+java mpc_scale 2
+
+# the title screen opens the popup by itself, once
+java mpc_title
+wait 120
+screen popup_opened UpdatePopupScreen
+wait 100
+shot popup_dark
+
+java mpc_toast
+java mpc_title
+wait 30
+shot title_toast
+
+java mpc_changelog v63
+wait 100
+shot changelog_v63
+java mpc_changelog v62 HF
+wait 140
+shot changelog_v62hf
+java mpc_changelog v40
+wait 80
+shot changelog_v40
+
+java mpc_dark false
+java mpc_changelog v62 HF
+wait 40
+shot changelog_light
+java mpc_popup
+wait 30
+shot popup_light
+java mpc_dark true
+
+java mpc_scale 3
+java mpc_changelog v62 HF
+wait 40
+shot changelog_scale3
+java mpc_popup
+wait 30
+shot popup_scale3
+java mpc_title
+wait 20
+shot title_scale3
+
+java mpc_scale 4
+java mpc_changelog v62 HF
+wait 40
+shot changelog_scale4
+java mpc_popup
+wait 30
+shot popup_scale4
+
+java mpc_scale 1
+java mpc_changelog v62 HF
+wait 40
+shot changelog_scale1
+java mpc_scale 2
+
+java mpc_scale 0
+java mpc_window 854x480
+wait 40
+java mpc_changelog v62 HF
+wait 40
+shot changelog_small_window
+java mpc_popup
+wait 30
+shot popup_small_window
+java mpc_window 1920x1080
+wait 40
+java mpc_changelog v62 HF
+wait 40
+shot changelog_large_window

@@ -1,1 +1,8 @@
-[]
+[
+  {"regex": "\\bIdentifier\\b", "to": "ResourceLocation", "when": "<1.21.11"},
+  {"regex": "\\bGuiGraphicsExtractor\\b", "to": "GuiGraphics", "when": "<26.1"},
+  {"from": "g.text(", "to": "g.drawString(", "when": "<26.1"},
+  {"from": "g.centeredText(", "to": "g.drawCenteredString(", "when": "<26.1"},
+  {"from": ".gui.setScreen(", "to": ".setScreen(", "when": "<26.3"},
+  {"from": ".gui.screen()", "to": ".screen", "when": "<26.3"}
+]
