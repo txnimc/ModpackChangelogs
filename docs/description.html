@@ -1,0 +1,19 @@
+<p><img src="https://raw.githubusercontent.com/txnimc/ModpackChangelogs/master/banner.png"></p>
+<p>Modpack Changelogs gives your modpack a proper changelog screen, right on the title screen. When a new version of the pack comes out, players see what changed the next time they start the game, with a link to update.</p>
+<p style="text-align: center;"><img src="https://raw.githubusercontent.com/txnimc/ModpackChangelogs/master/docs/divider.png"></p>
+<p style="text-align: center;">&nbsp;<a target="_blank" rel="nofollow" href="https://discord.gg/nRQKp3Thsz"><strong><img src="https://img.shields.io/discord/790272037578473512?label=Luna Pixel&amp;color=393939&amp;labelColor=0843bf&amp;style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Luna Pixel Discord"></strong></a><strong> </strong><a target="_blank" rel="nofollow" href="https://discord.gg/kS7auUeYmc"><strong><img src="https://img.shields.io/discord/901654795100749884?style=for-the-badge&amp;logo=discord&amp;logoColor=white&amp;label=ol1v3&amp;labelColor=36633c&amp;color=393939" alt="ol1v3 Discord"></strong></a><strong> </strong><a target="_blank" rel="nofollow" href="https://github.com/txnimc/ModpackChangelogs"><strong><img src="https://img.shields.io/static/v1?label=&amp;message=Github&amp;color=393939&amp;labelColor=666666&amp;style=for-the-badge&amp;logo=Github&amp;logoColor=white" alt="GitHub"></strong></a><strong> </strong><a target="_blank" rel="nofollow" href="https://www.curseforge.com/members/txni/projects"><strong><img src="https://img.shields.io/static/v1?label=&amp;message=CurseForge&amp;color=393939&amp;labelColor=fb594a&amp;style=for-the-badge&amp;logo=CurseForge&amp;logoColor=white" alt="CurseForge"></strong></a><strong> </strong><a target="_blank" rel="nofollow" href="https://modrinth.com/user/Txni"><strong><img src="https://img.shields.io/static/v1?label=&amp;message=Modrinth&amp;color=393939&amp;labelColor=33de61&amp;style=for-the-badge&amp;logo=Modrinth&amp;logoColor=white" alt="Modrinth"></strong></a></p>
+<p style="text-align: center;"><img src="https://raw.githubusercontent.com/txnimc/ModpackChangelogs/master/docs/divider.png"></p>
+<h3>Update popup</h3>
+<p>The first time a player starts the game after a new update is out, a popup shows its changelog, with a button to the pack's page. It only shows once per update.</p>
+<p><img src="https://raw.githubusercontent.com/txnimc/ModpackChangelogs/master/docs/popup.png"></p>
+<h3>Changelog screen</h3>
+<p>A small Changelog button sits next to Options on the title screen. It opens every changelog of the pack, newest first, plus a Modpack Info page for things like how to update. Changelogs are written in Markdown, with pictures, links and colored emoji.</p>
+<p><img src="https://raw.githubusercontent.com/txnimc/ModpackChangelogs/master/docs/changelog.png"></p>
+<h3>Update reminder</h3>
+<p>After that, a small notice in the corner reminds the player at each start until they update. Clicking it opens that update's changelog.</p>
+<p><img src="https://raw.githubusercontent.com/txnimc/ModpackChangelogs/master/docs/title.png"></p>
+<p>Dark mode is on by default, and the sun and moon button switches to a light theme:</p>
+<p><img src="https://raw.githubusercontent.com/txnimc/ModpackChangelogs/master/docs/light.png"></p>
+<h3>For pack makers</h3>
+<p>Changelogs are read from a GitHub repository with a folder per pack: a <code>meta.json</code> listing the versions, and a <code>changelog.txt</code> for each. Everything is set in <code>config/modpackchangelogs-client.toml</code>: the repository, the pack's name and author, the installed version, and its CurseForge and Modrinth pages. It also reads Modpack Update Checker and Better Compatibility Checker configs, so packs already using those work without any changes. Changelogs are saved on disk, so the screen still works offline.</p>
+<p>Keep in mind: this is a client side mod, and it requires TxniLib.</p>
