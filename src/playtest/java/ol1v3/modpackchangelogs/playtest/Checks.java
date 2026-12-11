@@ -60,9 +60,11 @@ public final class Checks implements CheckSet {
             Draw.setScreen(new TitleScreen());
             return result(true, "title screen");
         });
-        ol1v3.comparator.api.Checks.register("mpc_popup", () -> {
+        // java mpc_popup [version id]: the popup for that version, else for the update
+        registerWithArgument("mpc_popup", arg -> {
             Changelogs data = Changelogs.get();
             PackVersion version = data.update() != null ? data.update() : data.latest();
+            for (PackVersion v : data.versions()) if (v.id().equals(arg.trim())) version = v;
             Draw.setScreen(new UpdatePopupScreen(new TitleScreen(), version));
             return result(version != null, "popup for " + version);
         });

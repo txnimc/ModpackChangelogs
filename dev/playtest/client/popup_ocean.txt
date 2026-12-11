@@ -1,0 +1,14 @@
+# The update popup with a long changelog: v62 installed, the popup for v62 HF (the Ocean Update hotfix).
+hud off
+java mpc_pack https://raw.githubusercontent.com/LunaPixelStudios/Modpack-Update-Checker/new/bmc4forge/ | v62 | Better MC [FORGE] 1.20.1 | Luna Pixel Studios | 876781
+wait 100
+java mpc_ready
+java mpc_dark true
+java mpc_scale 2
+java mpc_popup v62 HF
+wait 80
+shot popup_ocean
+java mpc_dark false
+java mpc_popup v62 HF
+wait 60
+shot popup_ocean_light
