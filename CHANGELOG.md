@@ -1,5 +1,8 @@
 # Changelog
 
-## 0.1.0
+## 1.0.0
 
-- First version.
+- Changelog screen on the title screen, read from a GitHub repository
+- Update popup once per new pack version, then a reminder toast
+- Markdown changelogs with pictures, links and colored emoji
+- Reads Modpack Update Checker and Better Compatibility Checker configs
