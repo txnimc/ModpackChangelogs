@@ -194,6 +194,8 @@ public final class Changelogs {
         List<PackVersion> out = new ArrayList<>();
         if (array == null) return out;
         for (JsonElement element : array) {
+            // a plain list of names ("1.7", "1.8") is enough, oldest first
+            if (element.isJsonPrimitive()) out.add(new PackVersion(element.getAsString(), 0L, ""));
             if (!element.isJsonObject()) continue;
             JsonObject object = element.getAsJsonObject();
             if (!object.has("id")) continue;

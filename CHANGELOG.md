@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- meta.json can list versions as plain names
+
 ## 1.0.0
 
 - Changelog screen on the title screen, read from a GitHub repository

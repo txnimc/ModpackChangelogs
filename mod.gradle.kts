@@ -28,3 +28,6 @@ val t = extra["target"] as ModTarget
 //         t.modConfiguration("implementation")("net.fabricmc.fabric-api:fabric-api:${t.prop("deps.fabric_api")}")
 //     }
 // }
+
+// Unit tests on NeoForge and Forge run without the libraries Minecraft brings: the version list test reads JSON
+if (t.loader != "fabric") dependencies { "testRuntimeOnly"("com.google.code.gson:gson:2.10.1") }
