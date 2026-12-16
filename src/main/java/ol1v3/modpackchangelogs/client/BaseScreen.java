@@ -108,6 +108,19 @@ public abstract class BaseScreen extends Screen {
         }
     }
 
+    /**
+     * Blurs what is behind. A frame can only be blurred once, and other mods (FancyMenu, Blur+, Smooth GUI) may
+     * already have done it while the title screen behind was drawn: then the game refuses before changing anything,
+     * and the blur that is already there is kept.
+     */
+    private static void blurOnce(Runnable blur) {
+        try {
+            blur.run();
+        } catch (IllegalStateException alreadyBlurred) {
+            // Blurred earlier this frame.
+        }
+    }
+
     // --- the game's screen methods, per version ---
 
     //? if >=26.4 {
@@ -116,7 +129,7 @@ public abstract class BaseScreen extends Screen {
         if (behindIsTitle()) {
             extractBackgroundScreen(g, parent);
             g.nextStratum();
-            extractBlurredBackground(g);
+            blurOnce(() -> extractBlurredBackground(g));
         } else super.extractBackground(g);
         g.fill(0, 0, width, height, theme().dim());
     }
@@ -134,7 +147,7 @@ public abstract class BaseScreen extends Screen {
             g.nextStratum();
             parent.extractRenderState(g, -1, -1, partialTick);
             g.nextStratum();
-            extractBlurredBackground(g);
+            blurOnce(() -> extractBlurredBackground(g));
         } else super.extractBackground(g, mouseX, mouseY, partialTick);
         g.fill(0, 0, width, height, theme().dim());
     }
