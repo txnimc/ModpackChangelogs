@@ -31,3 +31,11 @@ val t = extra["target"] as ModTarget
 
 // Unit tests on NeoForge and Forge run without the libraries Minecraft brings: the version list test reads JSON
 if (t.loader != "fabric") dependencies { "testRuntimeOnly"("com.google.code.gson:gson:2.10.1") }
+
+repositories {
+    // TxniLib and the other ol1v3 mods (group dev.ol1v3)
+    maven("https://maven.ol1v3.dev/releases") {
+        name = "ol1v3"
+        content { includeGroup("dev.ol1v3") }
+    }
+}
