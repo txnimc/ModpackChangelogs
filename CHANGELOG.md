@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- Updated to 26.4.1
+
 ## 1.0.2
 
 - Fix crash opening the changelog with FancyMenu, Blur+ or Smooth GUI on 26.1+
