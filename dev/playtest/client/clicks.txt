@@ -1,0 +1,61 @@
+# Clicks and keys as a player makes them: every click goes through the game's own mouse handler, so the mouse button
+# number is the one this Minecraft version uses. Uses Better MC 4's real changelog folder.
+
+hud off
+java mpc_pack https://raw.githubusercontent.com/LunaPixelStudios/Modpack-Update-Checker/new/bmc4forge/ | v62 HF | Better MC [FORGE] 1.20.1 | Luna Pixel Studios |
+wait 100
+java mpc_ready
+java mpc_dark true
+java mpc_scale 2
+
+# the Changelog button on the title screen is a vanilla button: the test's click is a real left click
+# (the title screen first opens the update popup by itself: close it with its button)
+java mpc_title
+wait 120
+screen popup_opened UpdatePopupScreen
+java mpc_click Close
+wait 10
+screen popup_closed TitleScreen
+java mpc_title_button
+wait 10
+screen title_button_opens ChangelogScreen
+
+# rows of the version list
+java mpc_click_row 3
+wait 5
+java mpc_selected_row 3
+java mpc_click_row 1
+wait 5
+java mpc_selected_row 1
+shot row_clicked
+
+# arrow keys walk the list
+java mpc_key down
+java mpc_selected_row 2
+java mpc_key up
+java mpc_selected_row 1
+
+# the mod's own buttons
+java mpc_click theme
+wait 5
+java mpc_is_dark false
+java mpc_click theme
+wait 5
+java mpc_is_dark true
+java mpc_click Done
+wait 10
+screen done_closes TitleScreen
+
+# the popup's buttons (no pack page set, so the first one opens the changelogs)
+java mpc_popup
+wait 10
+java mpc_click All Changelogs
+wait 10
+screen popup_opens_changelogs ChangelogScreen
+java mpc_popup
+wait 10
+java mpc_click Close
+wait 10
+screen popup_closes TitleScreen
+
+logged director_ran /\[playtest\] finished/

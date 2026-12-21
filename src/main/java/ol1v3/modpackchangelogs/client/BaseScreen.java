@@ -1,5 +1,6 @@
 package ol1v3.modpackchangelogs.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -88,8 +89,16 @@ public abstract class BaseScreen extends Screen {
             if (button.visible && button.tooltip != null && button.over(mouseX, mouseY)) Draw.tooltip(g, font, button.tooltip, mouseX, mouseY);
     }
 
+    /**
+     * Whether a mouse button number is the left button. The number differs between Minecraft versions (0 up to 26.3,
+     * 1 since 26.4), so it is never compared with a number written here. The same goes for key codes.
+     */
+    protected static boolean leftButton(int button) {
+        return button == InputConstants.MOUSE_BUTTON_LEFT;
+    }
+
     private boolean pressButtons(double x, double y, int button) {
-        if (button != 0) return false;
+        if (!leftButton(button)) return false;
         for (UiButton b : buttons) {
             if (b.visible && b.active && b.over(x, y)) {
                 pressed = b;

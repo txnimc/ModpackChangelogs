@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4
+
+- Fix buttons, links and the version list not reacting to clicks on 26.4.1
+- Fix arrow and page keys on 26.4.1
+
 ## 1.0.3
 
 - Updated to 26.4.1

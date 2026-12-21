@@ -112,7 +112,7 @@ public final class UpdatePopupScreen extends BaseScreen {
     @Override
     protected boolean click(double x, double y, int button) {
         if (content.click(x, y)) return true;
-        if (button == 0 && content.over(x, y)) {
+        if (leftButton(button) && content.over(x, y)) {
             String link = markdown.linkAt(content.x + 8, content.y + 8 - content.offset(), (int) x, (int) y, content.y + 1, content.y + content.height - 1);
             if (link != null) {
                 Draw.clickSound();

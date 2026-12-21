@@ -1,5 +1,6 @@
 package ol1v3.modpackchangelogs.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
@@ -311,7 +312,7 @@ public final class ChangelogScreen extends BaseScreen {
     @Override
     protected boolean click(double x, double y, int button) {
         if (list.click(x, y) || content.click(x, y)) return true;
-        if (button == 0 && list.over(x, y)) {
+        if (leftButton(button) && list.over(x, y)) {
             double rel = y - list.y - 1 + list.offset();
             if (hasInfo()) {
                 if (rel < INFO_ROW) {
@@ -327,7 +328,7 @@ public final class ChangelogScreen extends BaseScreen {
                 return true;
             }
         }
-        if (button == 0 && content.over(x, y)) {
+        if (leftButton(button) && content.over(x, y)) {
             int innerX = content.x + 8;
             String link = markdown.linkAt(innerX, content.y + 8 - content.offset(), (int) x, (int) y, content.y + 1, content.y + content.height - 1);
             if (link != null) {
@@ -368,20 +369,20 @@ public final class ChangelogScreen extends BaseScreen {
         // up and down walk the versions, page keys scroll the changelog
         List<PackVersion> rows = rows();
         int index = infoSelected ? -1 : rows.indexOf(selected);
-        if (keyCode == 265 && (index > 0 || (index == 0 && hasInfo()))) {
+        if (keyCode == InputConstants.KEY_UP && (index > 0 || (index == 0 && hasInfo()))) {
             if (index == 0) select(null, true);
             else select(rows.get(index - 1), false);
             return true;
         }
-        if (keyCode == 264 && index < rows.size() - 1) {
+        if (keyCode == InputConstants.KEY_DOWN && index < rows.size() - 1) {
             select(rows.get(index + 1), false);
             return true;
         }
-        if (keyCode == 266) {
+        if (keyCode == InputConstants.KEY_PAGEUP) {
             content.scrollTo(content.offset() - content.height + 20);
             return true;
         }
-        if (keyCode == 267) {
+        if (keyCode == InputConstants.KEY_PAGEDOWN) {
             content.scrollTo(content.offset() + content.height - 20);
             return true;
         }
