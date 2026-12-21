@@ -146,7 +146,9 @@ public final class RemoteImages {
 
     private static void upload(String url, byte[] png) {
         try {
-            NativeImage image = NativeImage.read(png);
+            // The byte[] overload copies the whole file onto LWJGL's 64 KB stack on 1.21.1 and older, which
+            // crashes the game for any bigger picture. The stream overload reads into ordinary memory.
+            NativeImage image = NativeImage.read(new ByteArrayInputStream(png));
             int width = image.getWidth(), height = image.getHeight();
             Identifier id = VersionUtils.resource(ModpackChangelogs.MOD_ID, "changelog_image_" + (counter++));
             //? if >=26.4 {
